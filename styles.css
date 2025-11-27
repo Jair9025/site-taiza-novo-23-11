@@ -1,0 +1,150 @@
+/* Estilo geral do corpo */
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    /* Usando vh e vw para o gradiente ficar mais responsivo */
+    min-height: 100vh; /* Garante que o corpo ocupe toda a altura da tela */
+    background: linear-gradient(135deg, #1a1a1a, #4a4a4a);
+    color: #e0e0e0;
+}
+
+/* Estilo do cabeçalho */
+header {
+    background: rgba(0, 0, 0, 0.8);
+    color: #00ffcc;
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Estilo da navegação */
+nav ul {
+    list-style: none;
+    padding: 0;
+    /* Ajuste responsivo: usa Flexbox para gerenciamento de espaço */
+    display: flex;
+    justify-content: center; /* Centraliza os itens na tela */
+    flex-wrap: wrap; /* Permite que os itens quebrem linha em telas menores */
+}
+
+nav ul li {
+    /* Usando unidades relativas (em) para margens */
+    margin: 0.5em 1em; /* Ajustado para melhor espaçamento vertical em telas pequenas */
+    display: inline;
+}
+
+nav a {
+    color: #00ffcc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #ffcc00;
+}
+
+/* Estilo do título */
+h1 {
+    text-align: center;
+    /* Usando unidades relativas (vw) para margens e padding responsivo */
+    margin: 3vw 0;
+    padding: 0 5vw; /* Padding horizontal responsivo */
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+/* Estilo do parágrafo */
+p {
+    /* Mantém o max-width para legibilidade, mas ajusta a largura máxima */
+    max-width: 900px; 
+    width: 90%; /* Garante que ocupe 90% da largura da tela */
+    margin: 0 auto;
+    padding: 0 20px;
+    color: #cccccc;
+}
+
+/* Estilo do rodapé */
+footer {
+    background: rgba(0, 0, 0, 0.8);
+    color: #00ffcc;
+    text-align: center;
+    padding: 20px 0;
+    /* Removendo position: relative/bottom e width: 100%
+       Se você quer que o rodapé esteja SEMPRE na parte inferior da tela,
+       mesmo com pouco conteúdo, use Flexbox no body:
+       body { display: flex; flex-direction: column; min-height: 100vh; }
+       footer { margin-top: auto; }
+       
+       Por enquanto, deixamos ele se adaptar ao final do conteúdo. */
+    width: 100%;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Estilo do botão e link do Instagram (mantidos em unidades fixas, mas responsivos pelo pai) */
+button {
+    background-color: #00ffcc;
+    color: #1a1a1a;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #ffcc00;
+}
+
+.botao-instagram {
+    display: inline-block;
+    margin-top: 20px;
+    background-color: #00ffcc;
+    color: #1a1a1a;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.botao-instagram:hover {
+    background-color: #ffcc00;
+}
+
+/* Ajuste Responsivo para telas pequenas (ex: smartphones) */
+@media (max-width: 600px) {
+    
+    /* Na navegação, os itens quebram linha, mas é bom aumentar a margem vertical */
+    nav ul li {
+        /* Aumenta a margem vertical para que os itens não fiquem colados */
+        margin: 10px 10px;
+        display: block; /* Se quiser que cada item ocupe uma linha (empilhado) */
+        /* Se preferir que fiquem lado a lado, mantenha 'inline', mas use 'flex-wrap: wrap' no 'nav ul' (já foi feito) */
+    }
+
+    /* Reduz o preenchimento do cabeçalho */
+    header {
+        padding: 15px 0;
+    }
+
+    /* Ajusta o tamanho da fonte do título principal para caber na tela */
+    h1 {
+        font-size: 8vw; /* Fonte ajustável ao tamanho da tela */
+        margin: 5vw 0;
+    }
+    
+    /* Garante que o parágrafo se ajuste bem em telas pequenas */
+    p {
+        padding: 0 10px;
+    }
+}
+
+/* Ajuste Responsivo para telas de tablets ou intermediárias */
+@media (max-width: 900px) {
+    
+    /* Na navegação, se houver muitos itens, eles podem quebrar linha */
+    nav ul {
+        padding: 0 10px;
+    }
+}
